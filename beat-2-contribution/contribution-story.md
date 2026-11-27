@@ -55,10 +55,9 @@ happened; these entries are the toolkit's own timeline.
 All four entries are graded. Keep every heading below, and fill each
 one in the week it belongs to.
 
-**Unit 5: [one line on the tool work]**
+**Unit 5: Built an issue scout and repaired evidence handling — 2026-11-27**
 
-[2-4 sentences: what you built (the scout, your strategy), what broke
-or fell short, what changed because of it.]
+With AI assistance, I upgraded my Unit 1 skill into an issue scout, restored my Python/pytest fit profile, and configured a search that excludes assigned issues and ranks by comment count, update time, and URL before grading five candidates. The initial scan reported four accepts and one reject, but its scope rule admitted a large feature, its clarity rule poorly handled feature/test requests, and a later audit exposed unsupported policy passes caused by truncated retrievals and keyword filtering. I tightened scope, expanded clarity to recognize verifiable acceptance criteria, and added evidence-completeness rules requiring full relevant policy reads, accurate source attribution, and unclear grades when necessary evidence remains unavailable. A targeted correction subsequently supported all five policy checks and the rechecked availability check without changing the historical verdicts; the revised scope and clarity rules have not been rerun, and course-site candidate grading remains pending.
 
 **Unit 6: [one line on the tool work]**
 
