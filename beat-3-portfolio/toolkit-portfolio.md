@@ -4,7 +4,7 @@
 
 ## Featured Tools
 
-I chose issue-scout, repro-check, and plan-check because they cover three different decisions: whether an issue is suitable, whether an investigation supports its conclusion, and whether a proposed change follows from that evidence. Their records also show different kinds of development. The scout changed after failures in real searches; repro-check retained a deliberate evidence threshold after evaluation; and plan-check provides a tested rubric and a concrete application, without a documented before-and-after rubric revision.
+I chose issue-scout, repro-check, plan-check, and pr-precheck to cover issue selection, reproduction, planning, and pull-request readiness. Their records also show different kinds of development. The scout changed after failures in real searches; repro-check retained a deliberate evidence threshold after evaluation; and plan-check provides a tested rubric and a concrete application, without a documented before-and-after rubric revision.
 
 ### issue-scout
 
@@ -105,10 +105,41 @@ https://github.com/GenieCode/ai301-coursework/commit/2676f77
 Sandbox PR:
 https://github.com/codepath/pathreview-ai301-fa26-s1/pull/153
 
+### pr-precheck
+
+**What it is, and the judgment hole I wrote:** Pr-precheck evaluates whether a pull request is ready to submit. Its six required checks cover plan fidelity, description fidelity, observable verification, repository-check evidence, a focused diff, and repository standards/disclosure. My rubric permits honestly explained failures but does not let disclosure substitute for an unattempted required check.
+
+**How it evolved, dated:** The saved evaluation is dated October 12, 2026, at 04:44:07 UTC and scored 18/20. My Unit 4 record says I inspected two disagreements and retained the evaluated rubric. It also records three live draft reviews: reject for a missing frontend-check result, reject for missing AI disclosure, then accept after both were addressed. These show submission improvements through tool use, not a demonstrated rubric revision. The live-review dates are not separately established by the supplied record.
+
+**Evidence:**
+
+The saved evaluation contains:
+
+    pkg-08: gold accept; verdict reject; failed Repository check evidence
+    pkg-11: gold accept; verdict reject; failed Description fidelity
+    agreement: 18/20 scored items (bar: 18/20: PASS)
+
+The rubric states:
+
+> An unattempted required check, an unexplained missing result, or a false success claim does not pass.
+
+The Unit 4 record reports that the first live rejection led to running:
+
+    cd frontend && npm ci && npm test -- --run
+
+It records 18 passing tests in two files. The second rejection led to restoring AI disclosure under Notes for Reviewers, and the third review accepted the draft. These are reported historical results, not commands rerun for this portfolio. The record also distinguishes an integration command that collected zero tests and returned a nonzero status from a passing integration suite.
+
+The full evaluation correctly rejected all 13 gold-reject packages but falsely rejected two gold-accept packages. The suggested formatter-transcript explanation for pkg-08 remains a hypothesis because the results table does not show the precise deciding evidence.
+
+Submission record:
+https://github.com/GenieCode/ai301-coursework/blob/main/beat-1-sandbox/unit-4/pull-request.md
+
+Sandbox PR:
+https://github.com/codepath/pathreview-ai301-fa26-s1/pull/153
+
 ## Inventory
 
 - **issue-select:** My Unit 1 selection skill and predecessor to issue-scout. Its rubric and evidence guide were preserved during the November 27 upgrade; it is not counted as a separate featured tool.
-- **pr-precheck:** Installed locally, but the inspected coursework folder contained only its upload reminder and the Unit 4 submission was initially an unfilled template. A real sandbox PR exists, but I do not claim a completed precheck evaluation or documented tool evolution from that fact alone.
 
 ## The Arc
 
@@ -140,10 +171,12 @@ Result: The correction supplied supporting evidence for all six rechecked grades
 
 The toolkit supports decisions but does not guarantee that a selected issue is appropriate, a reproduction reaches every relevant condition, or an implementation passes project checks. Fixture agreement is useful evidence about particular packages, not proof of general accuracy. Repository language and newcomer labels also do not establish the language or size of an individual issue.
 
-My next priorities are to grade course-site candidates with the updated scout, complete the real-world contribution, and record the remaining contribution-stage tool work as it happens. For the sandbox change, the missing dependency-based checks need actual execution or inspected CI evidence before I can report them as passing. I also need stronger dated before-and-after records for tools other than the scout rather than reconstructing changes from memory.
+My next priorities are to grade course-site candidates with the updated scout, complete the real-world contribution, and record the remaining contribution-stage tool work as it happens. The earlier Unit 3 record lacked dependency-based verification, while the later Unit 4 record reports additional checks, including passing frontend tests. I must reconcile each check separately rather than infer that all tests passed or that all checks remained unrun. I also need stronger dated before-and-after records for tools other than the scout rather than reconstructing changes from memory.
 
 **Tool limits.**
 
 issue-scout: The revised scope and clarity checks have not been rerun, and the ranking can favor fresh, zero-comment issues that fit my experience poorly; policy verification still depends on complete and correctly interpreted retrievals.
 repro-check: Its strict trigger-evidence requirement can reject a useful, honest cannot-reproduce report when an internal precondition cannot be independently verified, as pkg-09 demonstrates.
-plan-check: A 20/20 fixture score and an accepted-looking plan do not establish implementation correctness; the recorded issue #73 work still lacked local runtime-loading and repository-check results.
+plan-check: A 20/20 fixture score does not establish implementation correctness; the Unit 3 verification gaps and later Unit 4 results must be assessed separately.
+
+pr-precheck: The retained rubric falsely rejected two gold-accept packages and may demand excessive execution evidence or interpret description fidelity too strictly; the exact cause of the pkg-08 rejection remains a hypothesis.
